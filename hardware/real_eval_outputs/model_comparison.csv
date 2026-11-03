@@ -1,0 +1,4 @@
+model,accuracy,macro_F1
+1 Frozen CNN (no adaptation),0.456,0.355
+2 CNN embedding + retrained head,0.667,0.592
+3 Random Forest (hand features),0.667,0.592

@@ -1,0 +1,5 @@
+dataset,model,n_test,macro_AUC,accuracy,macro_F1,AUC_Walk,AUC_Upstairs,AUC_Downstairs,AUC_Sit,AUC_Stand,AUC_Lay
+UCI HAR test (9 unseen subjects),Frozen CNN,2947,0.99,0.892,0.892,0.999,0.992,0.995,0.97,0.984,1.0
+hw_windows_s2_refit,1 Frozen CNN,204,0.913,0.456,0.355,0.873,0.899,0.703,1.0,1.0,1.0
+hw_windows_s2_refit,2 CNN embedding + retrained head,204,0.889,0.667,0.592,0.806,0.802,0.728,1.0,1.0,1.0
+hw_windows_s2_refit,3 Random Forest,204,0.946,0.667,0.592,0.942,0.819,0.914,1.0,1.0,1.0

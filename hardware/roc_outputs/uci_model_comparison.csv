@@ -1,0 +1,5 @@
+model,auc_uci_test,params_or_nodes,size_kb_float32,ms_per_window_laptop,auc_Walk,auc_Upstairs,auc_Downstairs,auc_Sit,auc_Stand,auc_Lay,auc_own_data_frozen,cv5_auc_mean,cv5_auc_std
+1D-CNN (chosen),0.99,16326,63.8,0.128,0.9988,0.9924,0.9949,0.9698,0.9842,1.0,0.924,0.9913,0.008
+LSTM,0.9886,23494,91.8,0.278,0.9953,0.9957,0.9959,0.9603,0.9842,1.0,0.8951,0.9861,0.0132
+Random Forest,0.9756,129150,2018.0,0.113,0.9494,0.9521,0.9798,0.9849,0.9875,1.0,0.8936,0.9807,0.0108
+SVM (561 features),0.9976,1082730,4229.4,0.376,0.9994,0.9979,0.9984,0.9931,0.9966,1.0,,0.9957,0.0042
