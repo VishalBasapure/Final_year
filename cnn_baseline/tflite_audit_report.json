@@ -1,0 +1,1632 @@
+{
+  "tensorflow_version": "2.21.0",
+  "model_path": "C:\\Users\\VISHAL\\OneDrive\\Desktop\\F_project\\cnn_baseline\\har_cnn_int8.tflite",
+  "model_size_bytes": 26736,
+  "flatbuffer_identifier": "TFL3",
+  "input": {
+    "name": "serving_default_signal_window:0",
+    "shape": [
+      1,
+      128,
+      9
+    ],
+    "dtype": "<class 'numpy.int8'>",
+    "quantization": {
+      "legacy_scale_zero_point": [
+        0.11779102683067322,
+        2
+      ],
+      "scales": [
+        0.11779102683067322
+      ],
+      "zero_points": [
+        2
+      ],
+      "quantized_dimension": 0
+    }
+  },
+  "output": {
+    "name": "StatefulPartitionedCall_1:0",
+    "shape": [
+      1,
+      6
+    ],
+    "dtype": "<class 'numpy.int8'>",
+    "quantization": {
+      "legacy_scale_zero_point": [
+        0.00390625,
+        -128
+      ],
+      "scales": [
+        0.00390625
+      ],
+      "zero_points": [
+        -128
+      ],
+      "quantized_dimension": 0
+    }
+  },
+  "operators": [
+    {
+      "execution_index": 0,
+      "operator": "EXPAND_DIMS",
+      "inputs": [
+        0,
+        1
+      ],
+      "outputs": [
+        14
+      ]
+    },
+    {
+      "execution_index": 1,
+      "operator": "CONV_2D",
+      "inputs": [
+        14,
+        13,
+        12
+      ],
+      "outputs": [
+        15
+      ]
+    },
+    {
+      "execution_index": 2,
+      "operator": "RESHAPE",
+      "inputs": [
+        15,
+        2
+      ],
+      "outputs": [
+        16
+      ]
+    },
+    {
+      "execution_index": 3,
+      "operator": "EXPAND_DIMS",
+      "inputs": [
+        16,
+        3
+      ],
+      "outputs": [
+        17
+      ]
+    },
+    {
+      "execution_index": 4,
+      "operator": "MAX_POOL_2D",
+      "inputs": [
+        17
+      ],
+      "outputs": [
+        18
+      ]
+    },
+    {
+      "execution_index": 5,
+      "operator": "RESHAPE",
+      "inputs": [
+        18,
+        4
+      ],
+      "outputs": [
+        19
+      ]
+    },
+    {
+      "execution_index": 6,
+      "operator": "EXPAND_DIMS",
+      "inputs": [
+        19,
+        1
+      ],
+      "outputs": [
+        20
+      ]
+    },
+    {
+      "execution_index": 7,
+      "operator": "CONV_2D",
+      "inputs": [
+        20,
+        11,
+        10
+      ],
+      "outputs": [
+        21
+      ]
+    },
+    {
+      "execution_index": 8,
+      "operator": "RESHAPE",
+      "inputs": [
+        21,
+        5
+      ],
+      "outputs": [
+        22
+      ]
+    },
+    {
+      "execution_index": 9,
+      "operator": "MEAN",
+      "inputs": [
+        22,
+        3
+      ],
+      "outputs": [
+        23
+      ]
+    },
+    {
+      "execution_index": 10,
+      "operator": "FULLY_CONNECTED",
+      "inputs": [
+        23,
+        9,
+        8
+      ],
+      "outputs": [
+        24
+      ]
+    },
+    {
+      "execution_index": 11,
+      "operator": "FULLY_CONNECTED",
+      "inputs": [
+        24,
+        7,
+        6
+      ],
+      "outputs": [
+        25
+      ]
+    },
+    {
+      "execution_index": 12,
+      "operator": "SOFTMAX",
+      "inputs": [
+        25
+      ],
+      "outputs": [
+        26
+      ]
+    },
+    {
+      "execution_index": 13,
+      "operator": "DELEGATE",
+      "inputs": [
+        2,
+        12,
+        13,
+        14
+      ],
+      "outputs": [
+        16
+      ]
+    },
+    {
+      "execution_index": 14,
+      "operator": "DELEGATE",
+      "inputs": [
+        4,
+        17
+      ],
+      "outputs": [
+        19
+      ]
+    },
+    {
+      "execution_index": 15,
+      "operator": "DELEGATE",
+      "inputs": [
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        20
+      ],
+      "outputs": [
+        25
+      ]
+    }
+  ],
+  "operator_versions": [
+    {
+      "execution_index": 0,
+      "operator": "EXPAND_DIMS",
+      "builtin_code": 70,
+      "version": 1,
+      "custom_code": null
+    },
+    {
+      "execution_index": 1,
+      "operator": "CONV_2D",
+      "builtin_code": 3,
+      "version": 3,
+      "custom_code": null
+    },
+    {
+      "execution_index": 2,
+      "operator": "RESHAPE",
+      "builtin_code": 22,
+      "version": 1,
+      "custom_code": null
+    },
+    {
+      "execution_index": 3,
+      "operator": "EXPAND_DIMS",
+      "builtin_code": 70,
+      "version": 1,
+      "custom_code": null
+    },
+    {
+      "execution_index": 4,
+      "operator": "MAX_POOL_2D",
+      "builtin_code": 17,
+      "version": 2,
+      "custom_code": null
+    },
+    {
+      "execution_index": 5,
+      "operator": "RESHAPE",
+      "builtin_code": 22,
+      "version": 1,
+      "custom_code": null
+    },
+    {
+      "execution_index": 6,
+      "operator": "EXPAND_DIMS",
+      "builtin_code": 70,
+      "version": 1,
+      "custom_code": null
+    },
+    {
+      "execution_index": 7,
+      "operator": "CONV_2D",
+      "builtin_code": 3,
+      "version": 3,
+      "custom_code": null
+    },
+    {
+      "execution_index": 8,
+      "operator": "RESHAPE",
+      "builtin_code": 22,
+      "version": 1,
+      "custom_code": null
+    },
+    {
+      "execution_index": 9,
+      "operator": "MEAN",
+      "builtin_code": 40,
+      "version": 2,
+      "custom_code": null
+    },
+    {
+      "execution_index": 10,
+      "operator": "FULLY_CONNECTED",
+      "builtin_code": 9,
+      "version": 4,
+      "custom_code": null
+    },
+    {
+      "execution_index": 11,
+      "operator": "FULLY_CONNECTED",
+      "builtin_code": 9,
+      "version": 4,
+      "custom_code": null
+    },
+    {
+      "execution_index": 12,
+      "operator": "SOFTMAX",
+      "builtin_code": 25,
+      "version": 2,
+      "custom_code": null
+    }
+  ],
+  "operator_counts": {
+    "EXPAND_DIMS": 3,
+    "CONV_2D": 2,
+    "RESHAPE": 3,
+    "MAX_POOL_2D": 1,
+    "MEAN": 1,
+    "FULLY_CONNECTED": 2,
+    "SOFTMAX": 1,
+    "DELEGATE": 3
+  },
+  "tensors": [
+    {
+      "index": 0,
+      "name": "serving_default_signal_window:0",
+      "shape": [
+        1,
+        128,
+        9
+      ],
+      "dtype": "int8",
+      "bytes": 1152,
+      "quantization": {
+        "legacy_scale_zero_point": [
+          0.11779102683067322,
+          2
+        ],
+        "scales": [
+          0.11779102683067322
+        ],
+        "zero_points": [
+          2
+        ],
+        "quantized_dimension": 0
+      },
+      "is_variable": false
+    },
+    {
+      "index": 1,
+      "name": "arith.constant",
+      "shape": [],
+      "dtype": "int32",
+      "bytes": 4,
+      "quantization": {
+        "legacy_scale_zero_point": [
+          0.0,
+          0
+        ],
+        "scales": [],
+        "zero_points": [],
+        "quantized_dimension": 0
+      },
+      "is_variable": false
+    },
+    {
+      "index": 2,
+      "name": "har_cnn_1/conv1d_1/convolution/Squeeze",
+      "shape": [
+        3
+      ],
+      "dtype": "int32",
+      "bytes": 12,
+      "quantization": {
+        "legacy_scale_zero_point": [
+          0.0,
+          0
+        ],
+        "scales": [],
+        "zero_points": [],
+        "quantized_dimension": 0
+      },
+      "is_variable": false
+    },
+    {
+      "index": 3,
+      "name": "arith.constant1",
+      "shape": [],
+      "dtype": "int32",
+      "bytes": 4,
+      "quantization": {
+        "legacy_scale_zero_point": [
+          0.0,
+          0
+        ],
+        "scales": [],
+        "zero_points": [],
+        "quantized_dimension": 0
+      },
+      "is_variable": false
+    },
+    {
+      "index": 4,
+      "name": "har_cnn_1/max_pooling1d_1/MaxPool1d/Squeeze",
+      "shape": [
+        3
+      ],
+      "dtype": "int32",
+      "bytes": 12,
+      "quantization": {
+        "legacy_scale_zero_point": [
+          0.0,
+          0
+        ],
+        "scales": [],
+        "zero_points": [],
+        "quantized_dimension": 0
+      },
+      "is_variable": false
+    },
+    {
+      "index": 5,
+      "name": "har_cnn_1/conv1d_1_2/convolution/Squeeze",
+      "shape": [
+        3
+      ],
+      "dtype": "int32",
+      "bytes": 12,
+      "quantization": {
+        "legacy_scale_zero_point": [
+          0.0,
+          0
+        ],
+        "scales": [],
+        "zero_points": [],
+        "quantized_dimension": 0
+      },
+      "is_variable": false
+    },
+    {
+      "index": 6,
+      "name": "har_cnn_1/classifier_1/BiasAdd",
+      "shape": [
+        6
+      ],
+      "dtype": "int32",
+      "bytes": 24,
+      "quantization": {
+        "legacy_scale_zero_point": [
+          0.0,
+          0
+        ],
+        "scales": [
+          0.0001370640384266153,
+          0.00014868540165480226,
+          0.00014815236499998719,
+          0.00014776404714211822,
+          0.00013641091936733574,
+          0.00013629515888169408
+        ],
+        "zero_points": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "quantized_dimension": 0
+      },
+      "is_variable": false
+    },
+    {
+      "index": 7,
+      "name": "har_cnn_1/classifier_1/MatMul",
+      "shape": [
+        6,
+        64
+      ],
+      "dtype": "int8",
+      "bytes": 384,
+      "quantization": {
+        "legacy_scale_zero_point": [
+          0.0,
+          0
+        ],
+        "scales": [
+          0.002881821012124419,
+          0.0031261644326150417,
+          0.0031149571295827627,
+          0.0031067924574017525,
+          0.0028680888935923576,
+          0.0028656551148742437
+        ],
+        "zero_points": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "quantized_dimension": 0
+      },
+      "is_variable": false
+    },
+    {
+      "index": 8,
+      "name": "har_cnn_1/embedding_1/Relu;har_cnn_1/embedding_1/BiasAdd",
+      "shape": [
+        64
+      ],
+      "dtype": "int32",
+      "bytes": 256,
+      "quantization": {
+        "legacy_scale_zero_point": [
+          0.0,
+          0
+        ],
+        "scales": [
+          7.857082528062165e-05,
+          8.208138751797378e-05,
+          8.720823825569823e-05,
+          6.720685632899404e-05,
+          8.669683302287012e-05,
+          9.468211646890268e-05,
+          9.146007505478337e-05,
+          6.451032095355913e-05,
+          6.623077933909371e-05,
+          9.118139132624492e-05,
+          7.189565803855658e-05,
+          8.786347461864352e-05,
+          8.470281318295747e-05,
+          9.00448503671214e-05,
+          9.386325837112963e-05,
+          7.522897067246959e-05,
+          8.191185770556331e-05,
+          8.737033203942701e-05,
+          7.592717156512663e-05,
+          7.863877544878051e-05,
+          7.783704495523125e-05,
+          8.781778160482645e-05,
+          9.327801672043279e-05,
+          8.443216938758269e-05,
+          8.393408643314615e-05,
+          8.937492384575307e-05,
+          7.941412332002074e-05,
+          8.415331831201911e-05,
+          6.93816618877463e-05,
+          8.794329187367111e-05,
+          8.0050878750626e-05,
+          9.309916640631855e-05,
+          9.372096974402666e-05,
+          8.349080599145964e-05,
+          8.194372639991343e-05,
+          7.126349373720586e-05,
+          8.323284419020638e-05,
+          7.056024332996458e-05,
+          8.006059215404093e-05,
+          9.272406896343455e-05,
+          9.933440014719963e-05,
+          7.555786578450352e-05,
+          7.314595131902024e-05,
+          8.728764078114182e-05,
+          8.476651419186965e-05,
+          6.614917219849303e-05,
+          9.247494745068252e-05,
+          9.056250564754009e-05,
+          8.352892473340034e-05,
+          9.061662422027439e-05,
+          9.230902651324868e-05,
+          6.795139779569581e-05,
+          7.076222391333431e-05,
+          8.963361324276775e-05,
+          8.870315650710836e-05,
+          8.025470742722973e-05,
+          9.572930139256641e-05,
+          9.503863839199767e-05,
+          8.728807006264105e-05,
+          8.968662586994469e-05,
+          8.803769742371514e-05,
+          6.756617949577048e-05,
+          0.00010716708493418992,
+          9.408996993442997e-05
+        ],
+        "zero_points": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "quantized_dimension": 0
+      },
+      "is_variable": false
+    },
+    {
+      "index": 9,
+      "name": "har_cnn_1/embedding_1/MatMul",
+      "shape": [
+        64,
+        64
+      ],
+      "dtype": "int8",
+      "bytes": 4096,
+      "quantization": {
+        "legacy_scale_zero_point": [
+          0.0,
+          0
+        ],
+        "scales": [
+          0.0019710881169885397,
+          0.002059156773611903,
+          0.002187772886827588,
+          0.0016860029427334666,
+          0.0021749434527009726,
+          0.002375268377363682,
+          0.002294437726959586,
+          0.0016183555126190186,
+          0.001661516260355711,
+          0.0022874465212225914,
+          0.0018036297988146544,
+          0.0022042107302695513,
+          0.0021249200217425823,
+          0.002258934313431382,
+          0.0023547259625047445,
+          0.0018872518558055162,
+          0.0020549038890749216,
+          0.002191839274019003,
+          0.0019047674722969532,
+          0.0019727929029613733,
+          0.0019526800606399775,
+          0.0022030645050108433,
+          0.002340044127777219,
+          0.002118130447342992,
+          0.0021056351251900196,
+          0.0022421281319111586,
+          0.0019922438077628613,
+          0.0021111348178237677,
+          0.0017405617982149124,
+          0.0022062130738049746,
+          0.002008217852562666,
+          0.002335557248443365,
+          0.002351156435906887,
+          0.0020945146679878235,
+          0.002055703429505229,
+          0.0017877707723528147,
+          0.002088043140247464,
+          0.0017701286124065518,
+          0.0020084616262465715,
+          0.002326147397980094,
+          0.0024919791612774134,
+          0.0018955026753246784,
+          0.0018349955789744854,
+          0.0021897649858146906,
+          0.002126517938449979,
+          0.0016594690969213843,
+          0.002319897757843137,
+          0.0022719206754118204,
+          0.00209547090344131,
+          0.002273278310894966,
+          0.002315735211595893,
+          0.0017046809662133455,
+          0.0017751955892890692,
+          0.002248617820441723,
+          0.002225275617092848,
+          0.0020133312791585922,
+          0.0024015388917177916,
+          0.0023842123337090015,
+          0.0021897756960242987,
+          0.0022499477490782738,
+          0.0022085814271122217,
+          0.001695017097517848,
+          0.0026884758844971657,
+          0.0023604133166372776
+        ],
+        "zero_points": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "quantized_dimension": 0
+      },
+      "is_variable": false
+    },
+    {
+      "index": 10,
+      "name": "har_cnn_1/conv1d_1_2/Relu;har_cnn_1/conv1d_1_2/BiasAdd;har_cnn_1/conv1d_1_2/convolution/Squeeze;har_cnn_1/conv1d_1_2/Squeeze;har_cnn_1/conv1d_1_2/convolution",
+      "shape": [
+        64
+      ],
+      "dtype": "int32",
+      "bytes": 256,
+      "quantization": {
+        "legacy_scale_zero_point": [
+          0.0,
+          0
+        ],
+        "scales": [
+          7.3397190135438e-05,
+          7.797789294272661e-05,
+          7.025259401416406e-05,
+          6.538851448567584e-05,
+          6.74336333759129e-05,
+          8.190335211111233e-05,
+          7.317728886846453e-05,
+          7.102175004547462e-05,
+          8.213342516683042e-05,
+          6.424175080610439e-05,
+          5.7664798077894375e-05,
+          6.942050094949082e-05,
+          6.884537287987769e-05,
+          7.408022065646946e-05,
+          6.421221769414842e-05,
+          7.330824882956222e-05,
+          6.36520198895596e-05,
+          6.700023368466645e-05,
+          7.093763269949704e-05,
+          6.79389268043451e-05,
+          6.501007010228932e-05,
+          7.097220077412203e-05,
+          6.459619908127934e-05,
+          7.300151628442109e-05,
+          6.23646701569669e-05,
+          7.286618347279727e-05,
+          6.210454012034461e-05,
+          7.451428973581642e-05,
+          6.766065780539066e-05,
+          6.676174234598875e-05,
+          6.804222357459366e-05,
+          6.39888021396473e-05,
+          8.23337904876098e-05,
+          8.250169776147231e-05,
+          7.60107213864103e-05,
+          5.9699537814594805e-05,
+          6.78361757309176e-05,
+          7.496442412957549e-05,
+          6.458225834649056e-05,
+          7.319282303797081e-05,
+          7.134380575735122e-05,
+          6.486124766524881e-05,
+          6.226937694009393e-05,
+          6.260225200094283e-05,
+          6.015303733875044e-05,
+          8.344747766386718e-05,
+          6.655740435235202e-05,
+          6.40925791230984e-05,
+          7.572220783913508e-05,
+          6.499516894109547e-05,
+          6.3806124671828e-05,
+          7.446567906299606e-05,
+          7.017587631708011e-05,
+          6.250222941162065e-05,
+          8.478189556626603e-05,
+          6.878776184748858e-05,
+          7.112565799616277e-05,
+          6.379530532285571e-05,
+          6.656924961134791e-05,
+          7.259031553985551e-05,
+          7.224456930998713e-05,
+          6.681865488644689e-05,
+          5.9211699408479035e-05,
+          7.50715917092748e-05
+        ],
+        "zero_points": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "quantized_dimension": 0
+      },
+      "is_variable": false
+    },
+    {
+      "index": 11,
+      "name": "har_cnn_1/conv1d_1_2/convolution",
+      "shape": [
+        64,
+        1,
+        5,
+        32
+      ],
+      "dtype": "int8",
+      "bytes": 10240,
+      "quantization": {
+        "legacy_scale_zero_point": [
+          0.0,
+          0
+        ],
+        "scales": [
+          0.0014757042517885566,
+          0.0015678026247769594,
+          0.001412479905411601,
+          0.0013146839337423444,
+          0.0013558026403188705,
+          0.0016467268578708172,
+          0.0014712830306962132,
+          0.0014279442839324474,
+          0.0016513527370989323,
+          0.0012916274135932326,
+          0.0011593929957598448,
+          0.001395749975927174,
+          0.0013841866748407483,
+          0.0014894370688125491,
+          0.0012910336954519153,
+          0.001473915996029973,
+          0.0012797705130651593,
+          0.0013470887206494808,
+          0.0014262530021369457,
+          0.0013659618562087417,
+          0.001307075028307736,
+          0.0014269481180235744,
+          0.0012987538939341903,
+          0.001467749010771513,
+          0.0012538874289020896,
+          0.001465028035454452,
+          0.001248657237738371,
+          0.001498164376243949,
+          0.001360367052257061,
+          0.0013422936899587512,
+          0.001368038821965456,
+          0.001286541810259223,
+          0.0016553811728954315,
+          0.0016587571008130908,
+          0.0015282512176781893,
+          0.0012003029696643353,
+          0.0013638960663229227,
+          0.0015072147361934185,
+          0.0012984736822545528,
+          0.001471595373004675,
+          0.0014344195369631052,
+          0.00130408292170614,
+          0.001251971465535462,
+          0.0012586641823872924,
+          0.0012094208505004644,
+          0.0016777727287262678,
+          0.0013381853932514787,
+          0.0012886282056570053,
+          0.0015224504750221968,
+          0.0013067754916846752,
+          0.0012828689068555832,
+          0.0014971870696172118,
+          0.0014109374023973942,
+          0.001256653107702732,
+          0.0017046021530404687,
+          0.0013830283423885703,
+          0.0014300334732979536,
+          0.0012826513266190886,
+          0.0013384234625846148,
+          0.0014594814274460077,
+          0.0014525300357490778,
+          0.00134343805257231,
+          0.0011904946295544505,
+          0.0015093693509697914
+        ],
+        "zero_points": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "quantized_dimension": 0
+      },
+      "is_variable": false
+    },
+    {
+      "index": 12,
+      "name": "har_cnn_1/conv1d_1/Relu;har_cnn_1/conv1d_1/BiasAdd;har_cnn_1/conv1d_1/convolution/Squeeze;har_cnn_1/conv1d_1/Squeeze;har_cnn_1/conv1d_1/convolution",
+      "shape": [
+        32
+      ],
+      "dtype": "int32",
+      "bytes": 128,
+      "quantization": {
+        "legacy_scale_zero_point": [
+          0.0,
+          0
+        ],
+        "scales": [
+          0.00024334214685950428,
+          0.00025806954363361,
+          0.00022718109539709985,
+          0.00021621125051751733,
+          0.0002270520490128547,
+          0.00023067367146722972,
+          0.00027274384046904743,
+          0.0002356000040890649,
+          0.00022105492826085538,
+          0.0002030901814578101,
+          0.0002652075490914285,
+          0.00023929930466692895,
+          0.00022398456349037588,
+          0.00021455924434121698,
+          0.00020674060215242207,
+          0.00019590280135162175,
+          0.00026782898930832744,
+          0.00021983093756716698,
+          0.0002070571354124695,
+          0.0002454289351589978,
+          0.0002189234655816108,
+          0.00021702205413021147,
+          0.0002227169752586633,
+          0.00026734755374491215,
+          0.00018878311675507575,
+          0.00020456330094020814,
+          0.000217284046811983,
+          0.00024272732844110578,
+          0.000287835078779608,
+          0.00021960139565635473,
+          0.00017923611449077725,
+          0.0002108499757014215
+        ],
+        "zero_points": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "quantized_dimension": 0
+      },
+      "is_variable": false
+    },
+    {
+      "index": 13,
+      "name": "har_cnn_1/conv1d_1/convolution",
+      "shape": [
+        32,
+        1,
+        5,
+        9
+      ],
+      "dtype": "int8",
+      "bytes": 1440,
+      "quantization": {
+        "legacy_scale_zero_point": [
+          0.0,
+          0
+        ],
+        "scales": [
+          0.002065880224108696,
+          0.0021909100469201803,
+          0.0019286791794002056,
+          0.0018355493666604161,
+          0.0019275835948064923,
+          0.0019583296962082386,
+          0.0023154891096055508,
+          0.0020001523662358522,
+          0.0018766704015433788,
+          0.0017241566674783826,
+          0.002251508878543973,
+          0.002031557960435748,
+          0.0019015418365597725,
+          0.0018215245800092816,
+          0.0017551472410559654,
+          0.0016631386242806911,
+          0.002273763995617628,
+          0.0018662791699171066,
+          0.0017578345723450184,
+          0.0020835960749536753,
+          0.0018585750367492437,
+          0.0018424327718093991,
+          0.0018907805206254125,
+          0.0022696766536682844,
+          0.0016026952071115375,
+          0.0017366628162562847,
+          0.0018446570029482245,
+          0.0020606606267392635,
+          0.002443607896566391,
+          0.0018643303774297237,
+          0.0015216448809951544,
+          0.0017900342354550958
+        ],
+        "zero_points": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "quantized_dimension": 0
+      },
+      "is_variable": false
+    },
+    {
+      "index": 14,
+      "name": "har_cnn_1/conv1d_1/convolution/ExpandDims",
+      "shape": [
+        1,
+        1,
+        128,
+        9
+      ],
+      "dtype": "int8",
+      "bytes": 1152,
+      "quantization": {
+        "legacy_scale_zero_point": [
+          0.11779102683067322,
+          2
+        ],
+        "scales": [
+          0.11779102683067322
+        ],
+        "zero_points": [
+          2
+        ],
+        "quantized_dimension": 0
+      },
+      "is_variable": false
+    },
+    {
+      "index": 15,
+      "name": "har_cnn_1/conv1d_1/Relu;har_cnn_1/conv1d_1/BiasAdd;har_cnn_1/conv1d_1/convolution/Squeeze;har_cnn_1/conv1d_1/Squeeze;har_cnn_1/conv1d_1/convolution1",
+      "shape": [
+        1,
+        1,
+        128,
+        32
+      ],
+      "dtype": "int8",
+      "bytes": 4096,
+      "quantization": {
+        "legacy_scale_zero_point": [
+          0.04973705857992172,
+          -128
+        ],
+        "scales": [
+          0.04973705857992172
+        ],
+        "zero_points": [
+          -128
+        ],
+        "quantized_dimension": 0
+      },
+      "is_variable": false
+    },
+    {
+      "index": 16,
+      "name": "har_cnn_1/conv1d_1/Relu;har_cnn_1/conv1d_1/BiasAdd;har_cnn_1/conv1d_1/convolution/Squeeze;har_cnn_1/conv1d_1/Squeeze",
+      "shape": [
+        1,
+        128,
+        32
+      ],
+      "dtype": "int8",
+      "bytes": 4096,
+      "quantization": {
+        "legacy_scale_zero_point": [
+          0.04973705857992172,
+          -128
+        ],
+        "scales": [
+          0.04973705857992172
+        ],
+        "zero_points": [
+          -128
+        ],
+        "quantized_dimension": 0
+      },
+      "is_variable": false
+    },
+    {
+      "index": 17,
+      "name": "har_cnn_1/max_pooling1d_1/MaxPool1d/ExpandDims",
+      "shape": [
+        1,
+        1,
+        128,
+        32
+      ],
+      "dtype": "int8",
+      "bytes": 4096,
+      "quantization": {
+        "legacy_scale_zero_point": [
+          0.04973705857992172,
+          -128
+        ],
+        "scales": [
+          0.04973705857992172
+        ],
+        "zero_points": [
+          -128
+        ],
+        "quantized_dimension": 0
+      },
+      "is_variable": false
+    },
+    {
+      "index": 18,
+      "name": "har_cnn_1/max_pooling1d_1/MaxPool1d",
+      "shape": [
+        1,
+        1,
+        64,
+        32
+      ],
+      "dtype": "int8",
+      "bytes": 2048,
+      "quantization": {
+        "legacy_scale_zero_point": [
+          0.04973705857992172,
+          -128
+        ],
+        "scales": [
+          0.04973705857992172
+        ],
+        "zero_points": [
+          -128
+        ],
+        "quantized_dimension": 0
+      },
+      "is_variable": false
+    },
+    {
+      "index": 19,
+      "name": "har_cnn_1/max_pooling1d_1/MaxPool1d/Squeeze1",
+      "shape": [
+        1,
+        64,
+        32
+      ],
+      "dtype": "int8",
+      "bytes": 2048,
+      "quantization": {
+        "legacy_scale_zero_point": [
+          0.04973705857992172,
+          -128
+        ],
+        "scales": [
+          0.04973705857992172
+        ],
+        "zero_points": [
+          -128
+        ],
+        "quantized_dimension": 0
+      },
+      "is_variable": false
+    },
+    {
+      "index": 20,
+      "name": "har_cnn_1/conv1d_1_2/convolution/ExpandDims",
+      "shape": [
+        1,
+        1,
+        64,
+        32
+      ],
+      "dtype": "int8",
+      "bytes": 2048,
+      "quantization": {
+        "legacy_scale_zero_point": [
+          0.04973705857992172,
+          -128
+        ],
+        "scales": [
+          0.04973705857992172
+        ],
+        "zero_points": [
+          -128
+        ],
+        "quantized_dimension": 0
+      },
+      "is_variable": false
+    },
+    {
+      "index": 21,
+      "name": "har_cnn_1/conv1d_1_2/Relu;har_cnn_1/conv1d_1_2/BiasAdd;har_cnn_1/conv1d_1_2/convolution/Squeeze;har_cnn_1/conv1d_1_2/Squeeze;har_cnn_1/conv1d_1_2/convolution1",
+      "shape": [
+        1,
+        1,
+        64,
+        64
+      ],
+      "dtype": "int8",
+      "bytes": 4096,
+      "quantization": {
+        "legacy_scale_zero_point": [
+          0.0706029012799263,
+          -128
+        ],
+        "scales": [
+          0.0706029012799263
+        ],
+        "zero_points": [
+          -128
+        ],
+        "quantized_dimension": 0
+      },
+      "is_variable": false
+    },
+    {
+      "index": 22,
+      "name": "har_cnn_1/conv1d_1_2/Relu;har_cnn_1/conv1d_1_2/BiasAdd;har_cnn_1/conv1d_1_2/convolution/Squeeze;har_cnn_1/conv1d_1_2/Squeeze",
+      "shape": [
+        1,
+        64,
+        64
+      ],
+      "dtype": "int8",
+      "bytes": 4096,
+      "quantization": {
+        "legacy_scale_zero_point": [
+          0.0706029012799263,
+          -128
+        ],
+        "scales": [
+          0.0706029012799263
+        ],
+        "zero_points": [
+          -128
+        ],
+        "quantized_dimension": 0
+      },
+      "is_variable": false
+    },
+    {
+      "index": 23,
+      "name": "har_cnn_1/global_average_pooling1d_1/Mean",
+      "shape": [
+        1,
+        64
+      ],
+      "dtype": "int8",
+      "bytes": 64,
+      "quantization": {
+        "legacy_scale_zero_point": [
+          0.03986164927482605,
+          -128
+        ],
+        "scales": [
+          0.03986164927482605
+        ],
+        "zero_points": [
+          -128
+        ],
+        "quantized_dimension": 0
+      },
+      "is_variable": false
+    },
+    {
+      "index": 24,
+      "name": "har_cnn_1/embedding_1/MatMul;har_cnn_1/embedding_1/Relu;har_cnn_1/embedding_1/BiasAdd",
+      "shape": [
+        1,
+        64
+      ],
+      "dtype": "int8",
+      "bytes": 64,
+      "quantization": {
+        "legacy_scale_zero_point": [
+          0.047561608254909515,
+          -128
+        ],
+        "scales": [
+          0.047561608254909515
+        ],
+        "zero_points": [
+          -128
+        ],
+        "quantized_dimension": 0
+      },
+      "is_variable": false
+    },
+    {
+      "index": 25,
+      "name": "har_cnn_1/classifier_1/MatMul;har_cnn_1/classifier_1/BiasAdd",
+      "shape": [
+        1,
+        6
+      ],
+      "dtype": "int8",
+      "bytes": 6,
+      "quantization": {
+        "legacy_scale_zero_point": [
+          0.1728922575712204,
+          14
+        ],
+        "scales": [
+          0.1728922575712204
+        ],
+        "zero_points": [
+          14
+        ],
+        "quantized_dimension": 0
+      },
+      "is_variable": false
+    },
+    {
+      "index": 26,
+      "name": "StatefulPartitionedCall_1:0",
+      "shape": [
+        1,
+        6
+      ],
+      "dtype": "int8",
+      "bytes": 6,
+      "quantization": {
+        "legacy_scale_zero_point": [
+          0.00390625,
+          -128
+        ],
+        "scales": [
+          0.00390625
+        ],
+        "zero_points": [
+          -128
+        ],
+        "quantized_dimension": 0
+      },
+      "is_variable": false
+    }
+  ],
+  "tensor_count": 27,
+  "sum_tensor_storage_bytes": 45936,
+  "largest_tensor_bytes": 10240,
+  "analyzer_completed": true,
+  "tflite_micro_compatibility": "NOT VERIFIED: compare operators and versions against selected TFLite Micro runtime.",
+  "arena_requirement": "NOT MEASURED: requires TFLite Micro recording allocator or target-side arena measurement."
+}
