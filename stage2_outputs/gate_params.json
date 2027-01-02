@@ -1,0 +1,14 @@
+{
+  "dist_thresh_fp32": 9.003009,
+  "qmax_fp32": 12.682806,
+  "ridge_intercept": 0.015562,
+  "ridge_w_dist": 0.019101,
+  "ridge_w_ent": 0.021017,
+  "lambda_star": 0.12,
+  "gain_bar_star": 0.076986,
+  "e_grav_inc_mJ": 7.66,
+  "e_qlr_inc_mJ": 68.31,
+  "gamma_label_mJ_eq": 2.0,
+  "horizon_windows": 200.0,
+  "n_labels": 30
+}

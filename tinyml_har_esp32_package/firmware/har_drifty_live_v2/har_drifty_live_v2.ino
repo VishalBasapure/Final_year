@@ -6,8 +6,10 @@
       cooldown after COST_BLOCKED (eliminates infinite alarm loop).
     - Auto-rollback of R_cur if Gravity_UnTilt fails to cut d_roll by >= 5%.
     - 3-consecutive-window walking gravity (std > 0.12 g & mean_mag in [0.85,1.20] g).
-    - Train-fitted 2-feature Ridge gate: 0.0156 + 0.0191*excess_d + 0.0210*entropy > 0.0750.
-    - Safer QLR capture: skips 1 transition window, requires >= 2 classes before retrain.
+    - Train-fitted 2-feature Ridge gate + physical cost equation (synced with exp5 / gate_params.json):
+      0.0156 + 0.0191*excess_d + 0.0210*entropy > computeGainBar() (= 0.0770 at lambda*=0.12).
+    - Safer QLR capture: skips 1 transition window, requires all 6 classes before retrain
+      (prevents stale centroids on uncaptured classes); auto-restores g_curThresh on return to normal.
     - Untethered battery mode: hold BOOT 2s to capture / trigger QLR without USB;
       all gate events logged to LittleFS (/live_v2.txt, send 'L' over USB to dump).
 
@@ -53,16 +55,23 @@ static const char *SHORT_LBL[DRIFTY_CLASSES] = {
   "WALKING", "UPSTAIRS", "DOWNSTAIRS", "SITTING", "STANDING", "LAYING"
 };
 
-// Train-fitted 2-feature Ridge gate (from exp4_train_fitted_gate.py, ZERO test tuning)
-static const float RIDGE_B0       = 0.0156f;
-static const float RIDGE_W_DIST   = 0.0191f;
-static const float RIDGE_W_ENT    = 0.0210f;
-static const float TRAIN_GAIN_BAR = 0.0750f;
+// Train-fitted 2-feature Ridge gate + explicit physical cost equation (synced with exp5 / gate_params.json)
+static const float RIDGE_B0       = 0.015562f;
+static const float RIDGE_W_DIST   = 0.019101f;
+static const float RIDGE_W_ENT    = 0.021017f;
 static const float E_GRAV_INC_MJ  = 7.66f;   // measured untethered above-idle (mJ)
 static const float E_QLR_INC_MJ   = 68.31f;  // measured untethered above-idle (mJ)
+static const float GATE_LAMBDA    = 0.12f;   // selected strictly on 21 UCI train subjects
+static const float GATE_GAMMA_LBL = 2.0f;    // 1 user label = 2.0 mJ equivalent cost
+static const float GATE_N_LABELS  = 30.0f;   // 5 windows x 6 classes
+static const float GATE_HORIZON   = 200.0f;  // expected future windows
 static const float WALK_STD_TH    = 0.12f;
 static const int   WALK_CONSEC_N  = 3;
 static const int   COOLDOWN_WINS  = 60;
+
+static inline float computeGainBar() {
+  return GATE_LAMBDA * (E_QLR_INC_MJ + GATE_GAMMA_LBL * GATE_N_LABELS) / GATE_HORIZON;
+}
 
 // ---------------- Dynamic-Rotation DSP ----------------
 struct SosCh {
@@ -347,7 +356,12 @@ static void resetFactoryState() {
 
 static void runLiveQlrRetrain() {
   int nCls = countCapturedClasses();
-  if (nCls < 2) { appendLog("ERR,need_at_least_2_classes_before_retrain"); return; }
+  if (nCls < DRIFTY_CLASSES) {
+    char emsg[96];
+    snprintf(emsg, sizeof(emsg), "ERR,need_all_%d_classes_captured_got_%d_(prevents_stale_centroids)", DRIFTY_CLASSES, nCls);
+    appendLog(emsg);
+    return;
+  }
   xSemaphoreTake(g_mtxModel, portMAX_DELAY);
 
   // Measure BEFORE-adaptation accuracy on captured live batch
@@ -474,6 +488,12 @@ static void updateGate() {
 
   char msg[160];
   if (g_state == ST_NORMAL) {
+    // Auto-restore normal threshold if signal returns cleanly below baseline (fixes Review 3.5 stuck-threshold bug!)
+    if (g_distCnt >= g_rollW && g_curThresh > DRIFTY_DIST_THRESH && g_distMean < DRIFTY_DIST_THRESH) {
+      g_curThresh = DRIFTY_DIST_THRESH;
+      snprintf(msg, sizeof(msg), "GATE,THRESH_RESTORED,d_roll=%.3f < %.3f -> thresh=%.3f", g_distMean, DRIFTY_DIST_THRESH, g_curThresh);
+      appendLog(msg);
+    }
     if (g_distCnt >= g_rollW && g_distMean > g_curThresh) {
       g_dBeforeUntilt = g_distMean;
       g_walkStreak = 0; g_walkGsum[0] = g_walkGsum[1] = g_walkGsum[2] = 0;
@@ -504,30 +524,33 @@ static void updateGate() {
   } else if (g_state == ST_VERIFY_UNTILT) {
     if (g_distCnt >= g_rollW) {
       // Auto-rollback if un-tilt failed to lower centroid distance by >= 5%
-      if (g_distMean >= 0.95f * g_dBeforeUntilt) {
+      bool didRollback = (g_distMean >= 0.95f * g_dBeforeUntilt);
+      if (didRollback) {
         dsp.setR(g_Rprev); dsp.reset(); g_nRollback++;
         snprintf(msg, sizeof(msg), "ACTION,ROLLBACK_R,d_after=%.3f >= 0.95*%.3f -> restored_Rprev", g_distMean, g_dBeforeUntilt);
         appendLog(msg);
       }
-      if (g_distMean <= DRIFTY_DIST_THRESH) {
+      float dPost = didRollback ? g_dBeforeUntilt : g_distMean;
+      if (dPost <= DRIFTY_DIST_THRESH) {
         g_curThresh = DRIFTY_DIST_THRESH; clearRoll(); g_state = ST_NORMAL;
-        snprintf(msg, sizeof(msg), "GATE,UNTILT_SUCCEEDED,d_roll=%.3f <= %.3f -> SKIP_QLR", g_distMean, DRIFTY_DIST_THRESH);
+        snprintf(msg, sizeof(msg), "GATE,UNTILT_SUCCEEDED,d_post=%.3f <= %.3f -> SKIP_QLR", dPost, DRIFTY_DIST_THRESH);
         appendLog(msg);
       } else {
-        float excess = max(0.0f, g_distMean - DRIFTY_DIST_THRESH);
+        float excess = max(0.0f, dPost - DRIFTY_DIST_THRESH);
         float predGain = RIDGE_B0 + RIDGE_W_DIST * excess + RIDGE_W_ENT * g_entMean;
-        if (predGain > TRAIN_GAIN_BAR) {
+        float gainBar = computeGainBar();
+        if (predGain > gainBar) {
           g_state = ST_NEED_QLR;
           snprintf(msg, sizeof(msg), "GATE,ESCALATE_QLR,d=%.3f,ent=%.3f,predGain=%.4f>%.4f -> HOLD_BOOT_OR_C0..5",
-                   g_distMean, g_entMean, predGain, TRAIN_GAIN_BAR);
+                   dPost, g_entMean, predGain, gainBar);
           appendLog(msg);
         } else {
-          // Anti-loop fix: clear history + raise adaptive threshold + 60-window cooldown!
-          g_curThresh = g_distMean + 1.0f;
+          // Anti-loop fix: clear history + raise adaptive threshold + 60-window cooldown
+          g_curThresh = dPost + 1.0f;
           g_cooldown = COOLDOWN_WINS;
           clearRoll(); g_state = ST_NORMAL;
           snprintf(msg, sizeof(msg), "GATE,COST_BLOCKED,d=%.3f,predGain=%.4f<=%.4f -> new_thresh=%.2f,cd=%d",
-                   g_distMean, predGain, TRAIN_GAIN_BAR, g_curThresh, g_cooldown);
+                   dPost, predGain, gainBar, g_curThresh, g_cooldown);
           appendLog(msg);
         }
       }
@@ -547,7 +570,10 @@ static void drawOled() {
     oled.setCursor(0, 48);
     if (g_capRemaining > 0) oled.printf("CAP %s (%d)", SHORT_LBL[g_capTargetClass], g_capRemaining);
     else if (g_state == ST_WAIT_WALK) oled.printf("Walk %d/3 std=%.2f", g_walkStreak, g_winMagStd);
-    else if (g_state == ST_NEED_QLR) oled.printf("HoldBOOT:%s", SHORT_LBL[g_btnGuideClass]);
+    else if (g_state == ST_NEED_QLR) {
+      if (g_btnGuideClass < DRIFTY_CLASSES) oled.printf("HoldBOOT:%s", SHORT_LBL[g_btnGuideClass]);
+      else oled.print("HoldBOOT:RETRAIN");
+    }
     else oled.printf("%.1fV %.0fmA n=%lu", inaV, inaMA, (unsigned long)nInfer);
   } else {
     oled.setCursor(0, 0);  oled.println("DRIFTY v2 STATS");
@@ -598,9 +624,11 @@ static void handleButton() {
   // Hold BOOT 2s = untethered battery capture/retrain (no USB needed!)
   if (down && !longDone && millis() - downMs > 2000) {
     longDone = true;
-    if (countCapturedClasses() >= 2 && g_btnGuideClass >= DRIFTY_CLASSES) {
+    if (g_capRemaining > 0) {
+      // Wait for current 5-window class capture to finish before advancing
+    } else if (countCapturedClasses() >= DRIFTY_CLASSES) {
       runLiveQlrRetrain();
-    } else {
+    } else if (g_btnGuideClass < DRIFTY_CLASSES) {
       startCapture(g_btnGuideClass);
       g_btnGuideClass++;
     }

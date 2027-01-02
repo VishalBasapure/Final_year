@@ -1,0 +1,3 @@
+folder,split,n_eval,d_raw,d_post_grav,alarm,rolled_back,pred_gain,DRIFTY_Action,No_Adapt,Grav_Only,QLR_Only,Grav_Plus_QLR_All,Retrain_If_Rbk,DRIFTY_Actual,DRIFTY_inc_mJ,DRIFTY_labels
+s5_remount/straight,same_session_gap2,192,5.8,5.8,False,False,0.019,IGNORE,84.4,84.4,89.1,89.1,84.4,84.4,0.0,0
+s5_remount/tilt,same_session_gap2,192,13.81,5.78,True,False,0.0203,UNTILT_ONLY,30.2,71.9,79.2,90.6,71.9,71.9,7.66,0

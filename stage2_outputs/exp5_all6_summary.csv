@@ -1,0 +1,7 @@
+policy,subj_acc_mean,subj_acc_std,inc_mJ_mean,labels_mean,retrains_of_54
+No_Adapt,56.31,8.29,0.0,0.0,0
+Always_QLR,78.67,14.17,56.93,25.0,45
+Gravity_Only,80.41,15.06,6.38,0.0,0
+Gravity_Plus_QLR_Always,83.63,15.1,63.31,25.0,45
+Retrain_If_Rollback,82.15,15.4,19.03,5.56,10
+DRIFTY_Cost_Gate,81.74,15.16,16.5,4.44,8
